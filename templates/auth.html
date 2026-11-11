@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% set heading = 'Luo tunnus' if registering else 'Kirjaudu sisään' %}
+
+{% block title %}{{ heading }} | Elokuva-arvostelut{% endblock %}
+
+{% block content %}
+    <h1>{{ heading }}</h1>
+    <form class="panel entry-form" method="post"
+          action="{{ url_for('register' if registering else 'login') }}">
+        {% include 'csrf.html' %}
+        {% if error %}
+            <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+        <label for="username">Käyttäjätunnus</label>
+        <input id="username" name="username" autocomplete="username" value="{{ username }}"
+               minlength="3" maxlength="30" required>
+
+        <label for="password">Salasana</label>
+        <input id="password" name="password" type="password" minlength="8" maxlength="128"
+               autocomplete="{{ 'new-password' if registering else 'current-password' }}" required>
+
+        {% if registering %}
+            <label for="password_again">Salasana uudelleen</label>
+            <input id="password_again" name="password_again" type="password" minlength="8"
+                   maxlength="128" autocomplete="new-password" required>
+        {% endif %}
+        <button class="button" type="submit">{{ heading }}</button>
+    </form>
+{% endblock %}

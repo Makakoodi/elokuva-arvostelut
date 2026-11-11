@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Elokuva-arvostelut{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container navigation" aria-label="Päävalikko">
+            <a class="brand" href="{{ url_for('index') }}">Elokuva-arvostelut</a>
+            <div class="actions">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('new_movie') }}">Lisää elokuva</a>
+                    <span class="username">{{ session.username }}</span>
+                    <form method="post" action="{{ url_for('logout') }}">
+                        {% include 'csrf.html' %}
+                        <button class="button secondary" type="submit">Kirjaudu ulos</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Kirjaudu</a>
+                    <a href="{{ url_for('register') }}">Luo tunnus</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        {% for message in get_flashed_messages() %}
+            <p class="notice" role="status">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

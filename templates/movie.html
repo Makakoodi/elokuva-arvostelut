@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ movie.title }} | Elokuva-arvostelut{% endblock %}
+
+{% block content %}
+    <p><a href="{{ url_for('index') }}">Takaisin elokuviin</a></p>
+    <article class="panel">
+        <h1>{{ movie.title }} ({{ movie.release_year }})</h1>
+        <p class="muted">Ohjaaja {{ movie.director }}</p>
+        <p class="description">{{ movie.description }}</p>
+        <p class="muted">Esittelyn lisäsi {{ movie.username }}</p>
+        {% if session.get('user_id') == movie.user_id %}
+            <div class="actions">
+                <a class="button" href="{{ url_for('edit_movie', movie_id=movie.id) }}">Muokkaa</a>
+                <a class="button danger" href="{{ url_for('delete_movie', movie_id=movie.id) }}">Poista</a>
+            </div>
+        {% endif %}
+    </article>
+{% endblock %}

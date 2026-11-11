@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Poista elokuvaesittely | Elokuva-arvostelut{% endblock %}
+
+{% block content %}
+    <h1>Poista elokuvaesittely</h1>
+    <p>Haluatko poistaa esittelyn elokuvasta <strong>{{ movie.title }}</strong>?</p>
+    <form class="actions" method="post">
+        {% include 'csrf.html' %}
+        <button class="button danger" type="submit">Poista esittely</button>
+        <a href="{{ url_for('show_movie', movie_id=movie.id) }}">Peruuta</a>
+    </form>
+{% endblock %}

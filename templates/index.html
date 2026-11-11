@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Elokuvat</h1>
+    <p>Selaa käyttäjien lisäämiä elokuvaesittelyjä tai hae elokuvaa hakusanalla.</p>
+    <form class="search" method="get" action="{{ url_for('index') }}">
+        <label for="q">Hakusana</label>
+        <div class="actions search-controls">
+            <input id="q" name="q" type="search" maxlength="120" value="{{ keyword }}"
+                   placeholder="Nimi, ohjaaja tai kuvaus">
+            <button class="button" type="submit">Hae</button>
+            {% if keyword %}
+                <a href="{{ url_for('index') }}">Tyhjennä haku</a>
+            {% endif %}
+        </div>
+    </form>
+    {% if keyword %}
+        <h2>Hakutulokset haulle ”{{ keyword }}”</h2>
+    {% endif %}
+    {% if movies %}
+        <ul class="movie-list">
+            {% for movie in movies %}
+                <li class="panel">
+                    <a class="movie-title" href="{{ url_for('show_movie', movie_id=movie.id) }}">
+                        {{ movie.title }} ({{ movie.release_year }})
+                    </a>
+                    <p class="muted">{{ movie.director }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif keyword %}
+        <p>Hakusanalla ei löytynyt elokuvia.</p>
+    {% else %}
+        <p>Elokuvaesittelyjä ei ole vielä lisätty.</p>
+        {% if session.get('user_id') %}
+            <a class="button" href="{{ url_for('new_movie') }}">Lisää elokuva</a>
+        {% endif %}
+    {% endif %}
+{% endblock %}

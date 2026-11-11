@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% set heading = 'Muokkaa elokuvaesittelyä' if editing else 'Lisää elokuva' %}
+
+{% block title %}{{ heading }} | Elokuva-arvostelut{% endblock %}
+
+{% block content %}
+    <h1>{{ heading }}</h1>
+    <form class="panel entry-form" method="post">
+        {% include 'csrf.html' %}
+        {% if error %}
+            <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+        <label for="title">Elokuvan nimi</label>
+        <input id="title" name="title" maxlength="160" value="{{ movie.title }}" required>
+
+        <label for="director">Ohjaaja</label>
+        <input id="director" name="director" maxlength="120" value="{{ movie.director }}" required>
+
+        <label for="release_year">Julkaisuvuosi</label>
+        <input id="release_year" name="release_year" type="number" min="1800" max="2100"
+               value="{{ movie.release_year }}" required>
+
+        <label for="description">Kuvaus</label>
+        <textarea id="description" name="description" rows="6" maxlength="3000"
+                  required>{{ movie.description }}</textarea>
+
+        <div class="actions">
+            <button class="button" type="submit">Tallenna</button>
+            {% if editing %}
+                <a href="{{ url_for('show_movie', movie_id=movie.id) }}">Peruuta</a>
+            {% else %}
+                <a href="{{ url_for('index') }}">Peruuta</a>
+            {% endif %}
+        </div>
+    </form>
+{% endblock %}
