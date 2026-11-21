@@ -59,16 +59,17 @@ def read_movie_form():
 
 
 def validate_movie(form):
+    errors = []
     if not 1 <= len(form["title"]) <= 160:
-        return "Anna elokuvan nimi (1–160 merkkiä)."
+        errors.append("Anna elokuvan nimi (1–160 merkkiä).")
     if not 1 <= len(form["director"]) <= 120:
-        return "Anna ohjaajan nimi (1–120 merkkiä)."
+        errors.append("Anna ohjaajan nimi (1–120 merkkiä).")
     year = form["release_year"]
     if len(year) != 4 or not year.isdecimal() or not 1800 <= int(year) <= 2100:
-        return "Anna julkaisuvuosi väliltä 1800–2100."
+        errors.append("Anna julkaisuvuosi väliltä 1800–2100.")
     if not 1 <= len(form["description"]) <= 3000:
-        return "Anna kuvaus (1–3000 merkkiä)."
-    return None
+        errors.append("Anna kuvaus (1–3000 merkkiä).")
+    return errors
 
 
 @app.get("/")
@@ -147,9 +148,10 @@ def new_movie():
         return render_template("movie_form.html", movie={}, editing=False)
 
     form = read_movie_form()
-    error = validate_movie(form)
-    if error:
-        flash(error, "error")
+    errors = validate_movie(form)
+    if errors:
+        for error in errors:
+            flash(error, "error")
         return render_template("movie_form.html", movie=form, editing=False), 400
 
     movie_id = movies.add_movie(
@@ -168,9 +170,10 @@ def edit_movie(movie_id):
         return render_template("movie_form.html", movie=movie, editing=True)
 
     form = read_movie_form()
-    error = validate_movie(form)
-    if error:
-        flash(error, "error")
+    errors = validate_movie(form)
+    if errors:
+        for error in errors:
+            flash(error, "error")
         form["id"] = movie_id
         return render_template("movie_form.html", movie=form, editing=True), 400
 

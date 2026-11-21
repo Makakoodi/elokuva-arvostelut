@@ -5,7 +5,7 @@
 
 {% block content %}
     <h1>{{ heading }}</h1>
-    <form class="panel entry-form" method="post">
+    <form class="panel entry-form" method="post" novalidate>
         {% include 'csrf.html' %}
         <label for="title">Elokuvan nimi</label>
         <input id="title" name="title" maxlength="160" value="{{ movie.title }}" required>
