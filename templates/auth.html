@@ -6,7 +6,7 @@
 {% block content %}
     <h1>{{ heading }}</h1>
     <form class="panel entry-form" method="post"
-          action="{{ url_for('register' if registering else 'login') }}">
+          action="{{ url_for('register' if registering else 'login') }}"{% if registering %} novalidate{% endif %}>
         {% include 'csrf.html' %}
         <label for="username">Käyttäjätunnus</label>
         <input id="username" name="username" autocomplete="username" value="{{ username }}"

@@ -88,21 +88,25 @@ def register():
     username = request.form.get("username", "").strip()
     password = request.form.get("password", "")
     confirmation = request.form.get("password_again", "")
-    error = None
+    errors = []
     if not 3 <= len(username) <= 30 or any(char.isspace() for char in username):
-        error = "Anna 3–30 merkin käyttäjätunnus ilman välilyöntejä."
-    elif not 8 <= len(password) <= 128:
-        error = "Salasanan pitää olla 8–128 merkkiä pitkä."
-    elif password != confirmation:
-        error = "Salasanat eivät täsmää."
-    else:
+        errors.append("Anna 3–30 merkin käyttäjätunnus ilman välilyöntejä.")
+    elif users.username_exists(username):
+        errors.append("Käyttäjätunnus on jo varattu.")
+    if not 8 <= len(password) <= 128:
+        errors.append("Salasanan pitää olla 8–128 merkkiä pitkä.")
+    if password != confirmation:
+        errors.append("Salasanat eivät täsmää.")
+
+    if not errors:
         try:
             users.create_user(username, password)
         except sqlite3.IntegrityError:
-            error = "Käyttäjätunnus on jo varattu."
+            errors.append("Käyttäjätunnus on jo varattu.")
 
-    if error:
-        flash(error, "error")
+    if errors:
+        for error in errors:
+            flash(error, "error")
         return render_template("auth.html", registering=True, username=username), 400
 
     flash("Tunnus luotu. Voit nyt kirjautua sisään.")
