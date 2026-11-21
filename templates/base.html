@@ -26,8 +26,12 @@
         </nav>
     </header>
     <main class="container">
-        {% for message in get_flashed_messages() %}
-            <p class="notice" role="status">{{ message }}</p>
+        {% for category, message in get_flashed_messages(with_categories=True) %}
+            {% if category == 'error' %}
+                <p class="error" role="alert">{{ message }}</p>
+            {% else %}
+                <p class="notice" role="status">{{ message }}</p>
+            {% endif %}
         {% endfor %}
         {% block content %}{% endblock %}
     </main>

@@ -8,9 +8,6 @@
     <form class="panel entry-form" method="post"
           action="{{ url_for('register' if registering else 'login') }}">
         {% include 'csrf.html' %}
-        {% if error %}
-            <p class="error" role="alert">{{ error }}</p>
-        {% endif %}
         <label for="username">Käyttäjätunnus</label>
         <input id="username" name="username" autocomplete="username" value="{{ username }}"
                minlength="3" maxlength="30" required>

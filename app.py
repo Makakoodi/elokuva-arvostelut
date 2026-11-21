@@ -101,7 +101,8 @@ def register():
             error = "Käyttäjätunnus on jo varattu."
 
     if error:
-        return render_template("auth.html", registering=True, username=username, error=error), 400
+        flash(error, "error")
+        return render_template("auth.html", registering=True, username=username), 400
 
     flash("Tunnus luotu. Voit nyt kirjautua sisään.")
     return redirect(url_for("login"))
@@ -119,8 +120,8 @@ def login():
         user_id = users.check_login(username, password)
 
     if user_id is None:
-        error = "Väärä käyttäjätunnus tai salasana."
-        return render_template("auth.html", registering=False, username=username, error=error), 400
+        flash("Väärä käyttäjätunnus tai salasana.", "error")
+        return render_template("auth.html", registering=False, username=username), 400
 
     session.clear()
     session["user_id"] = user_id
@@ -148,7 +149,8 @@ def new_movie():
     form = read_movie_form()
     error = validate_movie(form)
     if error:
-        return render_template("movie_form.html", movie=form, editing=False, error=error), 400
+        flash(error, "error")
+        return render_template("movie_form.html", movie=form, editing=False), 400
 
     movie_id = movies.add_movie(
         session["user_id"], form["title"], form["director"],
@@ -168,8 +170,9 @@ def edit_movie(movie_id):
     form = read_movie_form()
     error = validate_movie(form)
     if error:
+        flash(error, "error")
         form["id"] = movie_id
-        return render_template("movie_form.html", movie=form, editing=True, error=error), 400
+        return render_template("movie_form.html", movie=form, editing=True), 400
 
     updated = movies.update_movie(
         movie_id, session["user_id"], form["title"], form["director"],
