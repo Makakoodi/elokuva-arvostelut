@@ -1,0 +1,38 @@
+<section>
+    <h2>Arvostelut ({{ reviews | length }})</h2>
+    {% if average is not none %}
+        <p>Keskiarvo {{ ('%.1f' | format(average)).replace('.', ',') }} / 5</p>
+        {% for review in reviews %}
+            <article class="panel">
+                <h3>{{ review.username }} · {{ review.rating }}/5</h3>
+                <p class="description">{{ review.content }}</p>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>Elokuvaa ei ole vielä arvosteltu.</p>
+    {% endif %}
+    {% if session.get('user_id') %}
+        <h3>{{ 'Muokkaa arvosteluasi' if own_review else 'Kirjoita arvostelu' }}</h3>
+        <form class="panel entry-form" method="post" action="{{ url_for('save_review', movie_id=movie.id) }}" novalidate>
+            {% include 'csrf.html' %}
+            <label for="rating">Arvosana (1–5)</label>
+            <select id="rating" name="rating" required>
+                <option value="">Valitse arvosana</option>
+                {% for rating in range(1, 6) %}
+                    <option value="{{ rating }}"{% if review_form.rating | string == rating | string %} selected{% endif %}>{{ rating }}</option>
+                {% endfor %}
+            </select>
+            <label for="content">Arvostelu</label>
+            <textarea id="content" name="content" rows="4" maxlength="3000" required>{{ review_form.content }}</textarea>
+            <button class="button" type="submit">Tallenna arvostelu</button>
+        </form>
+        {% if own_review %}
+            <form method="post" action="{{ url_for('delete_review', movie_id=movie.id) }}">
+                {% include 'csrf.html' %}
+                <button class="button danger" type="submit">Poista oma arvostelu</button>
+            </form>
+        {% endif %}
+    {% else %}
+        <p><a href="{{ url_for('login') }}">Kirjaudu sisään</a> kirjoittaaksesi arvostelun.</p>
+    {% endif %}
+</section>
