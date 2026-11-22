@@ -8,7 +8,7 @@
         <h1>{{ movie.title }} ({{ movie.release_year }})</h1>
         <p class="muted">Ohjaaja {{ movie.director }}</p>
         <p class="description">{{ movie.description }}</p>
-        <p class="muted">Esittelyn lisäsi {{ movie.username }}</p>
+        <p class="muted">Esittelyn lisäsi <a href="{{ url_for('show_user', user_id=movie.user_id) }}">{{ movie.username }}</a></p>
         {% if session.get('user_id') == movie.user_id %}
             <div class="actions">
                 <a class="button" href="{{ url_for('edit_movie', movie_id=movie.id) }}">Muokkaa</a>

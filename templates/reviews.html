@@ -4,7 +4,7 @@
         <p>Keskiarvo {{ ('%.1f' | format(average)).replace('.', ',') }} / 5</p>
         {% for review in reviews %}
             <article class="panel">
-                <h3>{{ review.username }} · {{ review.rating }}/5</h3>
+                <h3><a href="{{ url_for('show_user', user_id=review.user_id) }}">{{ review.username }}</a> · {{ review.rating }}/5</h3>
                 <p class="description">{{ review.content }}</p>
             </article>
         {% endfor %}

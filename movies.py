@@ -45,3 +45,13 @@ def update_movie(movie_id, user_id, title, director, release_year, description):
 def delete_movie(movie_id, user_id):
     sql = "DELETE FROM movies WHERE id = ? AND user_id = ?"
     return db.execute(sql, (movie_id, user_id)).rowcount
+
+
+def get_movies_by_user(user_id):
+    sql = """
+        SELECT id, title, release_year
+        FROM movies
+        WHERE user_id = ?
+        ORDER BY id DESC
+    """
+    return db.query(sql, (user_id,))

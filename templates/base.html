@@ -13,7 +13,7 @@
             <div class="actions">
                 {% if session.get('user_id') %}
                     <a href="{{ url_for('new_movie') }}">Lisää elokuva</a>
-                    <span class="username">{{ session.username }}</span>
+                    <a class="username" href="{{ url_for('show_user', user_id=session.user_id) }}">{{ session.username }}</a>
                     <form method="post" action="{{ url_for('logout') }}">
                         {% include 'csrf.html' %}
                         <button class="button secondary" type="submit">Kirjaudu ulos</button>

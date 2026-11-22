@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user.username }} | Elokuva-arvostelut{% endblock %}
+
+{% block content %}
+    <h1>{{ user.username }}</h1>
+    <p>Elokuvaesittelyitä {{ movies | length }} · Arvosteluja {{ user.review_count }}</p>
+    <h2>Lisätyt elokuvaesittelyt</h2>
+    {% if movies %}
+        <ul>
+            {% for movie in movies %}
+                <li><a href="{{ url_for('show_movie', movie_id=movie.id) }}">{{ movie.title }} ({{ movie.release_year }})</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Käyttäjä ei ole vielä lisännyt elokuvaesittelyjä.</p>
+    {% endif %}
+{% endblock %}

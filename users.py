@@ -20,3 +20,14 @@ def check_login(username, password):
     if rows and check_password_hash(rows[0]["password_hash"], password):
         return rows[0]["id"]
     return None
+
+
+def get_profile(user_id):
+    sql = """
+        SELECT users.id, users.username,
+               (SELECT COUNT(*) FROM reviews WHERE reviews.user_id = users.id) AS review_count
+        FROM users
+        WHERE users.id = ?
+    """
+    rows = db.query(sql, (user_id,))
+    return rows[0] if rows else None
