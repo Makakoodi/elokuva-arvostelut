@@ -80,7 +80,8 @@ def validate_movie(form, categories):
 def index():
     keyword = request.args.get("q", "").strip()
     if len(keyword) > 120:
-        abort(400)
+        flash("Hakusana saa olla enintään 120 merkkiä. Lyhennä hakua.", "error")
+        return render_template("index.html", movies=[], keyword=keyword, invalid_query=True), 400
     return render_template("index.html", movies=movies.find_movies(keyword), keyword=keyword)
 
 

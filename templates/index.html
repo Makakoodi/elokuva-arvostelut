@@ -14,7 +14,7 @@
             {% endif %}
         </div>
     </form>
-    {% if keyword %}
+    {% if keyword and not invalid_query %}
         <h2>Hakutulokset haulle ”{{ keyword }}”</h2>
     {% endif %}
     {% if movies %}
@@ -28,9 +28,9 @@
                 </li>
             {% endfor %}
         </ul>
-    {% elif keyword %}
+    {% elif keyword and not invalid_query %}
         <p>Hakusanalla ei löytynyt elokuvia.</p>
-    {% else %}
+    {% elif not invalid_query %}
         <p>Elokuvaesittelyjä ei ole vielä lisätty.</p>
         {% if session.get('user_id') %}
             <a class="button" href="{{ url_for('new_movie') }}">Lisää elokuva</a>
