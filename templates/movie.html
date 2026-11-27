@@ -7,6 +7,9 @@
     <article class="panel">
         <h1>{{ movie.title }} ({{ movie.release_year }})</h1>
         <p class="muted">Ohjaaja {{ movie.director }}</p>
+        {% for kind, options in categories | groupby('kind') %}
+            <p>{{ kind }}: {{ options | map(attribute='name') | join(', ') }}</p>
+        {% endfor %}
         <p class="description">{{ movie.description }}</p>
         <p class="muted">Esittelyn lisäsi <a href="{{ url_for('show_user', user_id=movie.user_id) }}">{{ movie.username }}</a></p>
         {% if session.get('user_id') == movie.user_id %}

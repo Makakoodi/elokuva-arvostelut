@@ -21,6 +21,15 @@
         <textarea id="description" name="description" rows="6" maxlength="3000"
                   required>{{ movie.description }}</textarea>
 
+        {% for kind, options in categories | groupby('kind') %}
+            <fieldset>
+                <legend>{{ kind }}</legend>
+                {% for option in options %}
+                    <label><input type="checkbox" name="category" value="{{ option.id }}"
+                        {% if option.id | string in selected %}checked{% endif %}> {{ option.name }}</label>
+                {% endfor %}
+            </fieldset>
+        {% endfor %}
         <div class="actions">
             <button class="button" type="submit">Tallenna</button>
             {% if editing %}

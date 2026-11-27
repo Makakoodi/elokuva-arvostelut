@@ -116,3 +116,6 @@ input, textarea {
 
 .notice { background: #e1f0e6; color: #19432a; }
 .error { background: #f9e3e7; color: #702035; }
+
+.entry-form input[type="checkbox"] { width: auto; margin: 0; }
+.entry-form fieldset { margin-bottom: 1rem; }

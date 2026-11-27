@@ -20,3 +20,22 @@ CREATE TABLE IF NOT EXISTS reviews (
     content TEXT NOT NULL CHECK (length(content) BETWEEN 1 AND 3000),
     PRIMARY KEY (movie_id, user_id)
 );
+
+CREATE TABLE IF NOT EXISTS categories (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL,
+    name TEXT NOT NULL,
+    UNIQUE(kind, name)
+);
+
+CREATE TABLE IF NOT EXISTS movie_categories (
+    movie_id INTEGER NOT NULL REFERENCES movies(id) ON DELETE CASCADE,
+    category_id INTEGER NOT NULL REFERENCES categories(id),
+    PRIMARY KEY(movie_id, category_id)
+);
+
+INSERT OR IGNORE INTO categories(kind, name) VALUES
+    ('Lajityyppi', 'Draama'), ('Lajityyppi', 'Komedia'), ('Lajityyppi', 'Kauhu'),
+    ('Lajityyppi', 'Toiminta'), ('Lajityyppi', 'Animaatio'), ('Lajityyppi', 'Dokumentti'),
+    ('Valmistusmaa', 'Suomi'), ('Valmistusmaa', 'Ruotsi'), ('Valmistusmaa', 'Yhdysvallat'),
+    ('Valmistusmaa', 'Japani'), ('Valmistusmaa', 'Ranska'), ('Valmistusmaa', 'Iso-Britannia');

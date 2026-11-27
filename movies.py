@@ -8,10 +8,14 @@ def find_movies(keyword):
         WHERE INSTR(casefold(title), ?) > 0
            OR INSTR(casefold(director), ?) > 0
            OR INSTR(casefold(description), ?) > 0
+           OR EXISTS (
+               SELECT 1 FROM movie_categories mc JOIN categories c ON c.id = mc.category_id
+               WHERE mc.movie_id = movies.id AND INSTR(casefold(c.name), ?) > 0
+           )
         ORDER BY id DESC
     """
     term = keyword.casefold()
-    return db.query(sql, (term, term, term))
+    return db.query(sql, (term, term, term, term))
 
 
 def get_movie(movie_id):
@@ -25,21 +29,29 @@ def get_movie(movie_id):
     return rows[0] if rows else None
 
 
-def add_movie(user_id, title, director, release_year, description):
+def add_movie(user_id, title, director, release_year, description, categories=()):
     sql = """
         INSERT INTO movies (user_id, title, director, release_year, description)
         VALUES (?, ?, ?, ?, ?)
     """
-    return db.execute(sql, (user_id, title, director, release_year, description)).lastrowid
+    with db.get_connection() as connection:
+        movie_id = connection.execute(sql, (user_id, title, director, release_year, description)).lastrowid
+        insert_categories(connection, movie_id, categories)
+    return movie_id
 
 
-def update_movie(movie_id, user_id, title, director, release_year, description):
+def update_movie(movie_id, user_id, title, director, release_year, description, categories=()):
     sql = """
         UPDATE movies SET title = ?, director = ?, release_year = ?, description = ?
         WHERE id = ? AND user_id = ?
     """
     params = (title, director, release_year, description, movie_id, user_id)
-    return db.execute(sql, params).rowcount
+    with db.get_connection() as connection:
+        updated = connection.execute(sql, params).rowcount
+        if updated:
+            connection.execute("DELETE FROM movie_categories WHERE movie_id = ?", (movie_id,))
+            insert_categories(connection, movie_id, categories)
+    return updated
 
 
 def delete_movie(movie_id, user_id):
@@ -55,3 +67,23 @@ def get_movies_by_user(user_id):
         ORDER BY id DESC
     """
     return db.query(sql, (user_id,))
+
+
+def insert_categories(connection, movie_id, categories):
+    connection.executemany(
+        "INSERT INTO movie_categories(movie_id, category_id) VALUES (?, ?)",
+        [(movie_id, category_id) for category_id in categories],
+    )
+
+
+def get_categories():
+    return db.query("SELECT id, kind, name FROM categories ORDER BY kind, name")
+
+
+def get_movie_categories(movie_id):
+    sql = """
+        SELECT c.id, c.kind, c.name FROM categories c
+        JOIN movie_categories mc ON mc.category_id = c.id
+        WHERE mc.movie_id = ? ORDER BY c.kind, c.name
+    """
+    return db.query(sql, (movie_id,))

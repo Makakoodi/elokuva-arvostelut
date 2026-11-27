@@ -7,7 +7,7 @@
         <label for="q">Hakusana</label>
         <div class="actions search-controls">
             <input id="q" name="q" type="search" maxlength="120" value="{{ keyword }}"
-                   placeholder="Nimi, ohjaaja tai kuvaus">
+                   placeholder="Nimi, ohjaaja, kuvaus, lajityyppi tai maa">
             <button class="button" type="submit">Hae</button>
             {% if keyword %}
                 <a href="{{ url_for('index') }}">Tyhjennä haku</a>
