@@ -35,3 +35,7 @@ Avaa selaimessa [http://127.0.0.1:5000](http://127.0.0.1:5000). `init-db` luo pa
 3. Kirjaudu toisella tunnuksella ja arvostele ensimmäisen käyttäjän elokuva. Kokeile ensin tyhjää lomaketta ja anna sitten teksti ja arvosana 4. Tarkista elokuvasivun keskiarvo ja arvostelijan profiilin laskuri.
 4. Muuta arvosanaksi 5 ja poista sitten oma arvostelusi. Tarkista keskiarvo ja profiilin laskuri uudelleen.
 5. Kirjaudu ensimmäisellä tunnuksella, muokkaa elokuvan luokitteluja ja poista lopuksi esittely. Tarkista, että se poistuu myös profiilista ja hakutuloksista.
+
+## To do
+
+- Käyttökokemuksen optimointi ja tehdä sivusta vähän intuitiivisempi
