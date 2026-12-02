@@ -36,6 +36,16 @@ Avaa selaimessa [http://127.0.0.1:5000](http://127.0.0.1:5000). `init-db` luo pa
 4. Muuta arvosanaksi 5 ja poista sitten oma arvostelusi. Tarkista keskiarvo ja profiilin laskuri uudelleen.
 5. Kirjaudu ensimmäisellä tunnuksella, muokkaa elokuvan luokitteluja ja poista lopuksi esittely. Tarkista, että se poistuu myös profiilista ja hakutuloksista.
 
+### Testaa kahden käyttäjän oikeudet ja tilastot
+
+Avaa sovellus tavalliseen selainikkunaan ja yksityiseen ikkunaan. Käytä kummassakin eri tunnusta, jotta voit pitää molemmat kirjautuneina samaan aikaan.
+
+1. Lisää ensimmäisellä tunnuksella uusi elokuva ja anna sille oma arvostelu arvosanalla 2. Hae sama elokuva toisessa ikkunassa ja anna sille arvosana 4 sekä oma arvosteluteksti. Molempien arvostelujen ja keskiarvon 3,0 pitäisi näkyä.
+2. Avaa kummankin käyttäjän profiili elokuvasivun nimilinkeistä. Elokuvan pitäisi näkyä lisääjän profiilissa. Kummankin käyttäjän arvostelumäärän pitäisi kasvaa yhdellä.
+3. Kopioi elokuvan Muokkaa-linkin osoite ensimmäisestä ikkunasta ja avaa se toisessa. Sovelluksen pitäisi kertoa, ettei käyttäjällä ole oikeutta toimintoon.
+4. Poista toisella tunnuksella oma arvostelu. Päivitä ensimmäinen ikkuna. Ensimmäisen arvostelun pitäisi edelleen näkyä ja keskiarvon olla 2,0.
+5. Poista lopuksi luomasi testielokuva ensimmäisellä tunnuksella. Tarkista, että se poistui hausta ja lisääjän profiilista ja että myös siihen liittyvä arvostelu poistui.
+
 ## To do
 
 - Käyttökokemuksen optimointi ja tehdä sivusta vähän intuitiivisempi
