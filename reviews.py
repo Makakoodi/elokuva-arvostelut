@@ -14,11 +14,11 @@ def get_reviews(movie_id):
 def save_review(movie_id, user_id, rating, content):
     sql = """
         INSERT INTO reviews (movie_id, user_id, rating, content)
-        VALUES (?, ?, ?, ?)
+        SELECT id, ?, ?, ? FROM movies WHERE id = ?
         ON CONFLICT (movie_id, user_id) DO UPDATE
         SET rating = excluded.rating, content = excluded.content
     """
-    db.execute(sql, (movie_id, user_id, rating, content))
+    return db.execute(sql, (user_id, rating, content, movie_id)).rowcount
 
 
 def remove_review(movie_id, user_id):

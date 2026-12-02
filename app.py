@@ -189,7 +189,8 @@ def save_review(movie_id):
             flash(error, "error")
         return render_movie(movie, {"rating": rating, "content": content}), 400
 
-    reviews.save_review(movie_id, session["user_id"], int(rating), content)
+    if not reviews.save_review(movie_id, session["user_id"], int(rating), content):
+        abort(404)
     flash("Arvostelu tallennettu.")
     return redirect(url_for("show_movie", movie_id=movie_id))
 
