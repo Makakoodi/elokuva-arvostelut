@@ -82,7 +82,7 @@ def render_movie(movie, review_form=None):
         (review for review in movie_reviews if review["user_id"] == session.get("user_id")),
         None,
     )
-    average = sum(review["rating"] for review in movie_reviews) / len(movie_reviews) if movie_reviews else None
+    average = movie_reviews[0]["average_rating"] if movie_reviews else None
     if review_form is None:
         review_form = own_review or {}
     return render_template(

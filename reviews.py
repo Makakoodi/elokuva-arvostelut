@@ -3,7 +3,8 @@ import db
 
 def get_reviews(movie_id):
     sql = """
-        SELECT reviews.user_id, users.username, reviews.rating, reviews.content
+        SELECT reviews.user_id, users.username, reviews.rating, reviews.content,
+               AVG(reviews.rating) OVER () AS average_rating
         FROM reviews JOIN users ON users.id = reviews.user_id
         WHERE reviews.movie_id = ?
         ORDER BY reviews.user_id
