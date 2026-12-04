@@ -76,6 +76,21 @@ def validate_movie(form, categories):
     return errors
 
 
+def render_movie(movie, review_form=None):
+    movie_reviews = reviews.get_reviews(movie["id"])
+    own_review = next(
+        (review for review in movie_reviews if review["user_id"] == session.get("user_id")),
+        None,
+    )
+    average = sum(review["rating"] for review in movie_reviews) / len(movie_reviews) if movie_reviews else None
+    if review_form is None:
+        review_form = own_review or {}
+    return render_template(
+        "movie.html", movie=movie, categories=movies.get_movie_categories(movie["id"]), reviews=movie_reviews, average=average,
+        own_review=own_review, review_form=review_form,
+    )
+
+
 @app.get("/")
 def index():
     keyword = request.args.get("q", "").strip()
@@ -156,21 +171,6 @@ def show_user(user_id):
 @app.get("/movies/<int:movie_id>")
 def show_movie(movie_id):
     return render_movie(find_movie_or_404(movie_id))
-
-
-def render_movie(movie, review_form=None):
-    movie_reviews = reviews.get_reviews(movie["id"])
-    own_review = next(
-        (review for review in movie_reviews if review["user_id"] == session.get("user_id")),
-        None,
-    )
-    average = sum(review["rating"] for review in movie_reviews) / len(movie_reviews) if movie_reviews else None
-    if review_form is None:
-        review_form = own_review or {}
-    return render_template(
-        "movie.html", movie=movie, categories=movies.get_movie_categories(movie["id"]), reviews=movie_reviews, average=average,
-        own_review=own_review, review_form=review_form,
-    )
 
 
 @app.post("/movies/<int:movie_id>/review")
