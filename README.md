@@ -48,4 +48,5 @@ Avaa sovellus tavalliseen selainikkunaan ja yksityiseen ikkunaan. Käytä kummas
 
 ## To do
 
-- Käyttökokemuksen optimointi ja tehdä sivusta vähän intuitiivisempi
+- potentiaalinen grafiikan lisäys ennen lopullista palautusta
+- intuitiivisuuden parantaminen ennen lopullista palautusta
