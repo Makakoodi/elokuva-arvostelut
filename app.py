@@ -10,6 +10,8 @@ import movies
 import reviews
 import users
 
+MOVIES_PER_PAGE = 20
+
 app = Flask(__name__)
 app.config["DATABASE"] = Path(__file__).with_name("database.db")
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
@@ -97,7 +99,17 @@ def index():
     if len(keyword) > 120:
         flash("Hakusana saa olla enintään 120 merkkiä. Lyhennä hakua.", "error")
         return render_template("index.html", movies=[], keyword=keyword, invalid_query=True), 400
-    return render_template("index.html", movies=movies.find_movies(keyword), keyword=keyword)
+    page = request.args.get("page", default=1, type=int)
+    if not 1 <= page <= 2**31:
+        abort(404)
+    offset = (page - 1) * MOVIES_PER_PAGE
+    results = movies.find_movies(keyword, MOVIES_PER_PAGE + 1, offset)
+    if page > 1 and not results:
+        abort(404)
+    return render_template(
+        "index.html", movies=results[:MOVIES_PER_PAGE], keyword=keyword,
+        page=page, has_next=len(results) > MOVIES_PER_PAGE,
+    )
 
 
 @app.route("/register", methods=["GET", "POST"])

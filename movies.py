@@ -1,7 +1,7 @@
 import db
 
 
-def find_movies(keyword):
+def find_movies(keyword, limit, offset):
     sql = """
         SELECT movies.id, title, director, release_year,
                COUNT(reviews.rating) AS review_count, AVG(reviews.rating) AS average_rating
@@ -15,9 +15,10 @@ def find_movies(keyword):
            )
         GROUP BY movies.id
         ORDER BY movies.id DESC
+        LIMIT ? OFFSET ?
     """
     term = keyword.casefold()
-    return db.query(sql, (term, term, term, term))
+    return db.query(sql, (term, term, term, term, limit, offset))
 
 
 def get_movie(movie_id):

@@ -34,6 +34,17 @@
                 </li>
             {% endfor %}
         </ul>
+        {% if page > 1 or has_next %}
+            <nav class="actions" aria-label="Elokuvalistan sivut">
+                {% if page > 1 %}
+                    <a href="{{ url_for('index', page=page-1, q=keyword) }}">Edellinen</a>
+                {% endif %}
+                <span>Sivu {{ page }}</span>
+                {% if has_next %}
+                    <a href="{{ url_for('index', page=page+1, q=keyword) }}">Seuraava</a>
+                {% endif %}
+            </nav>
+        {% endif %}
     {% elif keyword and not invalid_query %}
         <p>Hakusanalla ei löytynyt elokuvia.</p>
     {% elif not invalid_query %}
