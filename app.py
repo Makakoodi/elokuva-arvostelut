@@ -88,7 +88,8 @@ def render_movie(movie, review_form=None):
     if review_form is None:
         review_form = own_review or {}
     return render_template(
-        "movie.html", movie=movie, categories=movies.get_movie_categories(movie["id"]), reviews=movie_reviews, average=average,
+        "movie.html", movie=movie, categories=movies.get_movie_categories(movie["id"]),
+        reviews=movie_reviews, average=average,
         own_review=own_review, review_form=review_form,
     )
 
@@ -222,14 +223,20 @@ def new_movie():
     require_login()
     categories = movies.get_categories()
     if request.method == "GET":
-        return render_template("movie_form.html", movie={}, editing=False, categories=categories, selected=())
+        return render_template(
+            "movie_form.html", movie={}, editing=False,
+            categories=categories, selected=(),
+        )
 
     form = read_movie_form()
     errors = validate_movie(form, categories)
     if errors:
         for error in errors:
             flash(error, "error")
-        return render_template("movie_form.html", movie=form, editing=False, categories=categories, selected=form["categories"]), 400
+        return render_template(
+            "movie_form.html", movie=form, editing=False,
+            categories=categories, selected=form["categories"],
+        ), 400
 
     movie_id = movies.add_movie(
         session["user_id"], form["title"], form["director"],
@@ -246,7 +253,10 @@ def edit_movie(movie_id):
     categories = movies.get_categories()
     if request.method == "GET":
         selected = {str(row["id"]) for row in movies.get_movie_categories(movie_id)}
-        return render_template("movie_form.html", movie=movie, editing=True, categories=categories, selected=selected)
+        return render_template(
+            "movie_form.html", movie=movie, editing=True,
+            categories=categories, selected=selected,
+        )
 
     form = read_movie_form()
     errors = validate_movie(form, categories)
@@ -254,7 +264,10 @@ def edit_movie(movie_id):
         for error in errors:
             flash(error, "error")
         form["id"] = movie_id
-        return render_template("movie_form.html", movie=form, editing=True, categories=categories, selected=form["categories"]), 400
+        return render_template(
+            "movie_form.html", movie=form, editing=True,
+            categories=categories, selected=form["categories"],
+        ), 400
 
     updated = movies.update_movie(
         movie_id, session["user_id"], form["title"], form["director"],

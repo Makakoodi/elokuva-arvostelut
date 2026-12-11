@@ -40,7 +40,8 @@ def add_movie(user_id, title, director, release_year, description, categories=()
         VALUES (?, ?, ?, ?, ?)
     """
     with db.get_connection() as connection:
-        movie_id = connection.execute(sql, (user_id, title, director, release_year, description)).lastrowid
+        params = (user_id, title, director, release_year, description)
+        movie_id = connection.execute(sql, params).lastrowid
         insert_categories(connection, movie_id, categories)
     return movie_id
 
