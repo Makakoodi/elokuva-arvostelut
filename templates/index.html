@@ -25,6 +25,12 @@
                         {{ movie.title }} ({{ movie.release_year }})
                     </a>
                     <p class="muted">{{ movie.director }}</p>
+                    {% if movie.review_count %}
+                        <p><span aria-hidden="true">★</span> {{ ('%.1f' | format(movie.average_rating)).replace('.', ',') }} / 5
+                            · {{ movie.review_count }} {{ 'arvostelu' if movie.review_count == 1 else 'arvostelua' }}</p>
+                    {% else %}
+                        <p>Ei vielä arvosteluja</p>
+                    {% endif %}
                 </li>
             {% endfor %}
         </ul>

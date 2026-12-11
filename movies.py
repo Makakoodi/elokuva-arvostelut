@@ -3,8 +3,9 @@ import db
 
 def find_movies(keyword):
     sql = """
-        SELECT id, title, director, release_year
-        FROM movies
+        SELECT movies.id, title, director, release_year,
+               COUNT(reviews.rating) AS review_count, AVG(reviews.rating) AS average_rating
+        FROM movies LEFT JOIN reviews ON reviews.movie_id = movies.id
         WHERE INSTR(casefold(title), ?) > 0
            OR INSTR(casefold(director), ?) > 0
            OR INSTR(casefold(description), ?) > 0
@@ -12,7 +13,8 @@ def find_movies(keyword):
                SELECT 1 FROM movie_categories mc JOIN categories c ON c.id = mc.category_id
                WHERE mc.movie_id = movies.id AND INSTR(casefold(c.name), ?) > 0
            )
-        ORDER BY id DESC
+        GROUP BY movies.id
+        ORDER BY movies.id DESC
     """
     term = keyword.casefold()
     return db.query(sql, (term, term, term, term))
