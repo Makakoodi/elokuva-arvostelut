@@ -18,6 +18,9 @@
                 <a class="button danger" href="{{ url_for('delete_movie', movie_id=movie.id) }}">Poista</a>
             </div>
         {% endif %}
+        {% if session.get('user_id') %}
+            <p><a href="#review-form">{{ 'Muokkaa omaa arvostelua' if own_review else 'Kirjoita arvostelu' }}</a></p>
+        {% endif %}
     </article>
     {% include 'reviews.html' %}
 {% endblock %}

@@ -12,7 +12,7 @@
         <p>Elokuvaa ei ole vielä arvosteltu.</p>
     {% endif %}
     {% if session.get('user_id') %}
-        <h3>{{ 'Muokkaa arvosteluasi' if own_review else 'Kirjoita arvostelu' }}</h3>
+        <h3 id="review-form" tabindex="-1">{{ 'Muokkaa arvosteluasi' if own_review else 'Kirjoita arvostelu' }}</h3>
         <form class="panel entry-form" method="post" action="{{ url_for('save_review', movie_id=movie.id) }}" novalidate>
             {% include 'csrf.html' %}
             <label for="rating">Arvosana (1–5)</label>
