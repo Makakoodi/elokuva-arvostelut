@@ -39,3 +39,5 @@ INSERT OR IGNORE INTO categories(kind, name) VALUES
     ('Lajityyppi', 'Toiminta'), ('Lajityyppi', 'Animaatio'), ('Lajityyppi', 'Dokumentti'),
     ('Valmistusmaa', 'Suomi'), ('Valmistusmaa', 'Ruotsi'), ('Valmistusmaa', 'Yhdysvallat'),
     ('Valmistusmaa', 'Japani'), ('Valmistusmaa', 'Ranska'), ('Valmistusmaa', 'Iso-Britannia');
+
+CREATE INDEX IF NOT EXISTS movies_by_user ON movies(user_id);

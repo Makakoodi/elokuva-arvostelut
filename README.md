@@ -46,7 +46,12 @@ Avaa sovellus tavalliseen selainikkunaan ja yksityiseen ikkunaan. Käytä kummas
 4. Poista toisella tunnuksella oma arvostelu. Päivitä ensimmäinen ikkuna. Ensimmäisen arvostelun pitäisi edelleen näkyä ja keskiarvon olla 2,0.
 5. Poista lopuksi luomasi testielokuva ensimmäisellä tunnuksella. Tarkista, että se poistui hausta ja lisääjän profiilista ja että myös siihen liittyvä arvostelu poistui.
 
-## To do
+## Elokuvalistan testiaineisto
 
-- potentiaalinen grafiikan lisäys ennen lopullista palautusta
-- intuitiivisuuden parantaminen ennen lopullista palautusta
+Aja uudessa projektikopiossa ennen tietokannan alustusta `python seed.py database.db`. Komento luo 45 testielokuvaa ja 1000 esimerkkikäyttäjää ja toimii vain uudella tiedostonimellä. Luo kirjautumista varten oma tunnus. Hae sanalla Testielokuva ja selaa kolmea tulossivua. Sivukoko on 20 elokuvaa. Listalla näkyvät arvosanojen keskiarvo ja määrä.
+
+## Suorituskyky
+
+Testasin Flaskin testiasiakkaalla sivua `/users/1` erillisessä SQLite-kannassa, jossa oli 1000 käyttäjää, 100 000 elokuvaa ja 100 elokuvaa profiilia kohden. Arvosteluja ei ollut. Aineiston voi luoda komennolla `python seed.py mittaus.db --movies 100000`. Mittasin koko HTML-vastauksen muodostamisen samassa prosessissa: yksi lämmittelykutsu ja 30 mitattua kutsua kummassakin tilanteessa. Ilman indeksiä mediaani oli 4,37 ms. Kun lisäsin indeksin `movies_by_user` sarakkeelle `movies.user_id`, mediaani oli 1,21 ms. Indeksi auttaa hakemaan yhden käyttäjän elokuvat selaamatta koko elokuvataulua. Ajat ovat testiympäristökohtaisia.
+
+[Pylint-raportti](pylint-report.md)
