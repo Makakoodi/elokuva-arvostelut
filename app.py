@@ -193,7 +193,10 @@ def show_user(user_id):
     user = users.get_profile(user_id)
     if user is None:
         abort(404)
-    return render_template("profile.html", user=user, movies=movies.get_movies_by_user(user_id))
+    return render_template(
+        "profile.html", user=user, movies=movies.get_movies_by_user(user_id),
+        reviews=reviews.get_reviews_by_user(user_id),
+    )
 
 
 @app.get("/movies/<int:movie_id>")

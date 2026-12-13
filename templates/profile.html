@@ -4,7 +4,7 @@
 
 {% block content %}
     <h1>{{ user.username }}</h1>
-    <p>Elokuvaesittelyitä {{ movies | length }} · Arvosteluja {{ user.review_count }}</p>
+    <p>Elokuvaesittelyitä {{ movies | length }} · Arvosteluja {{ reviews | length }}</p>
     <h2>Lisätyt elokuvaesittelyt</h2>
     {% if movies %}
         <ul>
@@ -15,4 +15,17 @@
     {% else %}
         <p>Käyttäjä ei ole vielä lisännyt elokuvaesittelyjä.</p>
     {% endif %}
+
+    <h2>Arvostelut</h2>
+    {% for review in reviews %}
+        <article class="panel">
+            <h3>
+                <a href="{{ url_for('show_movie', movie_id=review.movie_id) }}">{{ review.title }} ({{ review.release_year }})</a>
+                · {{ review.rating }}/5
+            </h3>
+            <p class="description">{{ review.content }}</p>
+        </article>
+    {% else %}
+        <p>Käyttäjä ei ole vielä kirjoittanut arvosteluja.</p>
+    {% endfor %}
 {% endblock %}

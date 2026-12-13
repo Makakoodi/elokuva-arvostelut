@@ -25,3 +25,14 @@ def save_review(movie_id, user_id, rating, content):
 def remove_review(movie_id, user_id):
     sql = "DELETE FROM reviews WHERE movie_id = ? AND user_id = ?"
     return db.execute(sql, (movie_id, user_id)).rowcount
+
+
+def get_reviews_by_user(user_id):
+    sql = """
+        SELECT reviews.movie_id, movies.title, movies.release_year,
+               reviews.rating, reviews.content
+        FROM reviews JOIN movies ON movies.id = reviews.movie_id
+        WHERE reviews.user_id = ?
+        ORDER BY reviews.rating DESC, casefold(movies.title), movies.id
+    """
+    return db.query(sql, (user_id,))

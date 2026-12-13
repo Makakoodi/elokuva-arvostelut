@@ -48,3 +48,5 @@ CREATE TABLE IF NOT EXISTS movie_extra_categories (
     name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 60),
     PRIMARY KEY (movie_id, kind)
 );
+
+CREATE INDEX IF NOT EXISTS reviews_by_user ON reviews(user_id);

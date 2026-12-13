@@ -24,8 +24,7 @@ def check_login(username, password):
 
 def get_profile(user_id):
     sql = """
-        SELECT users.id, users.username,
-               (SELECT COUNT(*) FROM reviews WHERE reviews.user_id = users.id) AS review_count
+        SELECT users.id, users.username
         FROM users
         WHERE users.id = ?
     """
