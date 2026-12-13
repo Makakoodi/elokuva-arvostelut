@@ -6,9 +6,9 @@ Käyttäjät jakavat elokuvaesittelyjä ja arvostelevat elokuvia. Pääasialline
 
 - Käyttäjä voi luoda tunnuksen sekä kirjautua sisään ja ulos.
 - Kirjautunut käyttäjä voi lisätä, muokata ja poistaa omia esittelyjään. Esittelyssä näkyvät elokuvan nimi, ohjaaja, julkaisuvuosi ja kuvaus.
-- Elokuvalle voi valita useita lajityyppejä ja valmistusmaita tietokannan vaihtoehdoista. Elokuvia voi selata ja hakea nimellä, ohjaajalla, kuvauksella, lajityypillä tai maalla.
+- Elokuvalle voi valita useita lajityyppejä ja valmistusmaita tietokannan vaihtoehdoista. Lisäksi voi kirjoittaa yhden muun lajityypin ja yhden muun valmistusmaan (enintään 60 merkkiä kumpikin). Nämä tiedot näkyvät vain kyseisen elokuvan luokissa ja toimivat myös haussa. Elokuvia voi selata ja hakea nimellä, ohjaajalla, kuvauksella, lajityypillä tai maalla.
 - Käyttäjä voi arvostella oman tai toisen lisäämän elokuvan tekstillä ja arvosanalla 1–5. Käyttäjällä voi olla yksi arvostelu elokuvaa kohden. Oman arvostelun voi muokata tai poistaa. Elokuvasivulla näkyvät arvostelut ja niiden keskiarvo.
-- Käyttäjänimestä avautuva profiili näyttää käyttäjän lisäämät esittelyt sekä esittelyjen ja arvostelujen määrät.
+- Käyttäjänimestä avautuva profiili näyttää käyttäjän lisäämät esittelyt sekä esittelyjen ja arvostelujen määrät. Profiilissa näkyvät myös käyttäjän arvostelut suurimmasta arvosanasta pienimpään.
 
 ## Käynnistä omalla koneella
 
@@ -36,6 +36,8 @@ Avaa selaimessa [http://127.0.0.1:5000](http://127.0.0.1:5000). `init-db` luo pa
 4. Muuta arvosanaksi 5 ja poista sitten oma arvostelusi. Tarkista keskiarvo ja profiilin laskuri uudelleen.
 5. Kirjaudu ensimmäisellä tunnuksella, muokkaa elokuvan luokitteluja ja poista lopuksi esittely. Tarkista, että se poistuu myös profiilista ja hakutuloksista.
 
+Kokeile myös lisätä elokuvalle muu lajityyppi Neo-noir ja muu valmistusmaa Islanti. Hae elokuva sanalla Islanti ja tarkista, että molemmat tiedot näkyvät muokkauslomakkeella. Arvostele kaksi eri elokuvaa arvosanoilla 2 ja 4. Avaa profiilisi toisella tunnuksella. Tarkista, että 4/5 näkyy ensin. Nosta ensimmäisen elokuvan arvosana omalla tunnuksellasi viiteen ja tarkista, että järjestys vaihtui.
+
 ### Testaa kahden käyttäjän oikeudet ja tilastot
 
 Avaa sovellus tavalliseen selainikkunaan ja yksityiseen ikkunaan. Käytä kummassakin eri tunnusta, jotta voit pitää molemmat kirjautuneina samaan aikaan.
@@ -52,6 +54,6 @@ Aja uudessa projektikopiossa ennen tietokannan alustusta `python seed.py databas
 
 ## Suorituskyky
 
-Testasin Flaskin testiasiakkaalla sivua `/users/1` erillisessä SQLite-kannassa, jossa oli 1000 käyttäjää, 100 000 elokuvaa ja 100 elokuvaa profiilia kohden. Arvosteluja ei ollut. Aineiston voi luoda komennolla `python seed.py mittaus.db --movies 100000`. Mittasin koko HTML-vastauksen muodostamisen samassa prosessissa: yksi lämmittelykutsu ja 30 mitattua kutsua kummassakin tilanteessa. Ilman indeksiä mediaani oli 4,37 ms. Kun lisäsin indeksin `movies_by_user` sarakkeelle `movies.user_id`, mediaani oli 1,21 ms. Indeksi auttaa hakemaan yhden käyttäjän elokuvat selaamatta koko elokuvataulua. Ajat ovat testiympäristökohtaisia.
+Testasin Flaskin testiasiakkaalla sivua `/users/1` erillisessä SQLite-kannassa, jossa oli 1000 käyttäjää, 100 000 elokuvaa ja 100 elokuvaa profiilia kohden. Arvosteluja ei ollut. Aineiston voi luoda komennolla `python seed.py mittaus.db --movies 100000`. Mittasin koko HTML-vastauksen muodostamisen samassa prosessissa: yksi lämmittelykutsu ja 30 mitattua kutsua kummassakin tilanteessa. Ilman indeksiä mediaani oli 4,50 ms. Kun lisäsin indeksin `movies_by_user` sarakkeelle `movies.user_id`, mediaani oli 1,26 ms. Indeksi auttaa hakemaan yhden käyttäjän elokuvat selaamatta koko elokuvataulua. Ajat ovat testiympäristökohtaisia.
 
 [Pylint-raportti](pylint-report.md)
