@@ -52,9 +52,21 @@ def require_owner(movie):
         abort(403)
 
 
-def read_movie_form():
+def read_movie_form(categories):
+    selected = set(request.form.getlist("category"))
+    extras = {
+        "Lajityyppi": request.form.get("other_genre", "").strip(),
+        "Valmistusmaa": request.form.get("other_country", "").strip(),
+    }
+    for option in categories:
+        kind = option["kind"]
+        if extras.get(kind, "").casefold() == option["name"].casefold():
+            selected.add(str(option["id"]))
+            extras[kind] = ""
+
     return {
-        "categories": set(request.form.getlist("category")),
+        "categories": selected,
+        "extras": extras,
         "title": request.form.get("title", "").strip(),
         "director": request.form.get("director", "").strip(),
         "release_year": request.form.get("release_year", "").strip(),
@@ -66,6 +78,9 @@ def validate_movie(form, categories):
     errors = []
     if not form["categories"].issubset({str(row["id"]) for row in categories}):
         errors.append("Valitse luokat lomakkeen vaihtoehdoista.")
+    for kind, name in form["extras"].items():
+        if len(name) > 60:
+            errors.append(f"Muu {kind.lower()} saa olla enintään 60 merkkiä pitkä.")
     if not 1 <= len(form["title"]) <= 160:
         errors.append("Anna elokuvan nimi (1–160 merkkiä).")
     if not 1 <= len(form["director"]) <= 120:
@@ -228,7 +243,7 @@ def new_movie():
             categories=categories, selected=(),
         )
 
-    form = read_movie_form()
+    form = read_movie_form(categories)
     errors = validate_movie(form, categories)
     if errors:
         for error in errors:
@@ -238,10 +253,7 @@ def new_movie():
             categories=categories, selected=form["categories"],
         ), 400
 
-    movie_id = movies.add_movie(
-        session["user_id"], form["title"], form["director"],
-        int(form["release_year"]), form["description"], form["categories"],
-    )
+    movie_id = movies.add_movie(session["user_id"], form)
     flash("Elokuvaesittely lisätty.")
     return redirect(url_for("show_movie", movie_id=movie_id))
 
@@ -252,13 +264,16 @@ def edit_movie(movie_id):
     require_owner(movie)
     categories = movies.get_categories()
     if request.method == "GET":
-        selected = {str(row["id"]) for row in movies.get_movie_categories(movie_id)}
+        rows = movies.get_movie_categories(movie_id)
+        selected = {str(row["id"]) for row in rows if row["id"] is not None}
+        movie = dict(movie)
+        movie["extras"] = {row["kind"]: row["name"] for row in rows if row["id"] is None}
         return render_template(
             "movie_form.html", movie=movie, editing=True,
             categories=categories, selected=selected,
         )
 
-    form = read_movie_form()
+    form = read_movie_form(categories)
     errors = validate_movie(form, categories)
     if errors:
         for error in errors:
@@ -269,10 +284,7 @@ def edit_movie(movie_id):
             categories=categories, selected=form["categories"],
         ), 400
 
-    updated = movies.update_movie(
-        movie_id, session["user_id"], form["title"], form["director"],
-        int(form["release_year"]), form["description"], form["categories"],
-    )
+    updated = movies.update_movie(movie_id, session["user_id"], form)
     if not updated:
         abort(404)
     flash("Elokuvaesittely päivitetty.")

@@ -28,6 +28,10 @@
                     <label><input type="checkbox" name="category" value="{{ option.id }}"
                         {% if option.id | string in selected %}checked{% endif %}> {{ option.name }}</label>
                 {% endfor %}
+                {% set field = 'other_genre' if kind == 'Lajityyppi' else 'other_country' %}
+                <label for="{{ field }}">Muu {{ kind | lower }} (valinnainen)</label>
+                <input id="{{ field }}" name="{{ field }}" maxlength="60"
+                       value="{{ movie.extras[kind] if movie.extras else '' }}">
             </fieldset>
         {% endfor %}
         <div class="actions">

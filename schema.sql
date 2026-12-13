@@ -41,3 +41,10 @@ INSERT OR IGNORE INTO categories(kind, name) VALUES
     ('Valmistusmaa', 'Japani'), ('Valmistusmaa', 'Ranska'), ('Valmistusmaa', 'Iso-Britannia');
 
 CREATE INDEX IF NOT EXISTS movies_by_user ON movies(user_id);
+
+CREATE TABLE IF NOT EXISTS movie_extra_categories (
+    movie_id INTEGER NOT NULL REFERENCES movies(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK (kind IN ('Lajityyppi', 'Valmistusmaa')),
+    name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 60),
+    PRIMARY KEY (movie_id, kind)
+);
